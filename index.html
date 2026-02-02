@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Online Classroom (Simple)</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand__logo" aria-hidden="true">OC</div>
+        <div class="brand__text">
+          <div class="brand__name">Online Classroom</div>
+          <div class="brand__tag">Simple • Easy • No login required</div>
+        </div>
+      </div>
+
+      <nav class="tabs" aria-label="Primary">
+        <button class="tab is-active" data-tab="dashboard" type="button">Dashboard</button>
+        <button class="tab" data-tab="classrooms" type="button">Classrooms</button>
+        <button class="tab" data-tab="call" type="button">Call</button>
+        <button class="tab" data-tab="settings" type="button">Settings</button>
+      </nav>
+    </header>
+
+    <main class="container">
+      <section class="panel is-active" id="panel-dashboard" aria-label="Dashboard">
+        <div class="grid">
+          <div class="card">
+            <h2>Quick actions</h2>
+            <div class="stack">
+              <button class="btn btn-primary" id="qa-create-classroom" type="button">Create a classroom</button>
+              <button class="btn" id="qa-join-classroom" type="button">Join with code</button>
+              <button class="btn" id="qa-start-call" type="button">Start a call</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>What this app can do</h2>
+            <ul class="bullets">
+              <li>Create/join classrooms (saved in your browser)</li>
+              <li>Add participants by email (e.g., Gmail)</li>
+              <li>Share a classroom code</li>
+              <li>Start/Join a video call room (works instantly)</li>
+              <li>Basic chat and announcements (local only)</li>
+            </ul>
+            <p class="muted">
+              Note: This is a front-end demo. For real accounts, permissions, and encrypted storage you’d need a backend.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-classrooms" aria-label="Classrooms">
+        <div class="grid grid-2">
+          <div class="card">
+            <h2>Create a classroom</h2>
+            <form id="form-create-classroom" class="stack" autocomplete="off">
+              <label class="field">
+                <span class="field__label">Classroom name</span>
+                <input class="input" id="create-name" placeholder="e.g., Math 10-A" required />
+              </label>
+              <label class="field">
+                <span class="field__label">Your name (teacher/host)</span>
+                <input class="input" id="create-host" placeholder="e.g., Ms. Cruz" required />
+              </label>
+              <button class="btn btn-primary" type="submit">Create classroom</button>
+              <p class="muted">You will get a classroom code you can share.</p>
+            </form>
+          </div>
+
+          <div class="card">
+            <h2>Join a classroom</h2>
+            <form id="form-join-classroom" class="stack" autocomplete="off">
+              <label class="field">
+                <span class="field__label">Classroom code</span>
+                <input class="input mono" id="join-code" placeholder="e.g., 7K3F-2Q9A" required />
+              </label>
+              <label class="field">
+                <span class="field__label">Your name</span>
+                <input class="input" id="join-name" placeholder="e.g., John D." required />
+              </label>
+              <button class="btn btn-primary" type="submit">Join</button>
+              <p class="muted">Joining adds you to the classroom roster on this device.</p>
+            </form>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card__header">
+            <h2>Your classrooms</h2>
+            <div class="row">
+              <button class="btn" id="btn-refresh" type="button">Refresh</button>
+              <button class="btn btn-danger" id="btn-reset" type="button">Reset all data</button>
+            </div>
+          </div>
+
+          <div class="split">
+            <div class="list" id="classroom-list" role="list"></div>
+            <div class="detail" id="classroom-detail">
+              <div class="empty">
+                <h3>Select a classroom</h3>
+                <p class="muted">Pick a classroom on the left to manage participants, announcements, and calls.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-call" aria-label="Call">
+        <div class="grid grid-2">
+          <div class="card">
+            <h2>Start / Join a call</h2>
+            <form id="form-call" class="stack" autocomplete="off">
+              <label class="field">
+                <span class="field__label">Meeting room name</span>
+                <input class="input mono" id="call-room" placeholder="e.g., math10a-week1" required />
+              </label>
+
+              <div class="row row-wrap">
+                <button class="btn btn-primary" type="submit">Open call</button>
+                <button class="btn" id="btn-call-open-tab" type="button">Open in new tab</button>
+                <button class="btn" id="btn-call-copy" type="button">Copy invite link</button>
+              </div>
+
+              <p class="muted">
+                Calls use an embedded public meeting room (no sign-in). If it’s blocked by your network, use “Open in new tab”.
+              </p>
+            </form>
+          </div>
+
+          <div class="card">
+            <h2>Invite by email (copy/paste)</h2>
+            <form id="form-invite" class="stack" autocomplete="off">
+              <label class="field">
+                <span class="field__label">Emails (Gmail supported) — separated by commas</span>
+                <textarea class="input" id="invite-emails" rows="4" placeholder="student1@gmail.com, student2@gmail.com"></textarea>
+              </label>
+              <button class="btn" type="submit">Create invite message</button>
+              <label class="field">
+                <span class="field__label">Invite message</span>
+                <textarea class="input" id="invite-message" rows="5" readonly></textarea>
+              </label>
+              <button class="btn" id="btn-invite-copy" type="button">Copy message</button>
+            </form>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card__header">
+            <h2>Call preview</h2>
+            <div class="row">
+              <button class="btn btn-danger" id="btn-call-close" type="button">Close preview</button>
+            </div>
+          </div>
+
+          <div class="call-frame-wrap">
+            <iframe
+              id="call-frame"
+              title="Call"
+              allow="camera; microphone; fullscreen; display-capture"
+              referrerpolicy="no-referrer"
+            ></iframe>
+            <div class="call-placeholder" id="call-placeholder">
+              <div class="empty">
+                <h3>No call open</h3>
+                <p class="muted">Enter a room name above, then click “Open call”.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-settings" aria-label="Settings">
+        <div class="grid">
+          <div class="card">
+            <h2>Profile</h2>
+            <form id="form-profile" class="stack" autocomplete="off">
+              <label class="field">
+                <span class="field__label">Display name</span>
+                <input class="input" id="profile-name" placeholder="e.g., Alex" />
+              </label>
+              <label class="field">
+                <span class="field__label">Email (Gmail allowed)</span>
+                <input class="input" id="profile-email" placeholder="e.g., alex@gmail.com" inputmode="email" />
+              </label>
+              <button class="btn btn-primary" type="submit">Save</button>
+              <p class="muted">Stored only in your browser (localStorage).</p>
+            </form>
+          </div>
+
+          <div class="card">
+            <h2>Help</h2>
+            <div class="stack">
+              <div class="notice">
+                <strong>Sharing classroom access:</strong>
+                Share the classroom code. Anyone can join on their own device.
+              </div>
+              <div class="notice">
+                <strong>Calls:</strong>
+                Use the same room name for everyone. That’s your “group call”.
+              </div>
+              <div class="notice">
+                <strong>Deploy:</strong>
+                You can host this on GitHub Pages / Netlify / any static hosting.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+    <script src="./app.js"></script>
+  </body>
+</html>
+
+
